@@ -97,7 +97,7 @@ dependencies {
     ksp("com.google.dagger:hilt-compiler:2.50")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.2")
-    implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.5.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.1")
 
     // Networking / providers
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
