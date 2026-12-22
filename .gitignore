@@ -1,0 +1,14 @@
+.gradle/
+build/
+local.properties
+*.iml
+*.class
+.DS_Store
+/gen/
+/out/
+captures/
+.externalNativeBuild/
+.cxx/
+AndroidStudioProjects/
+*/build/
+*/.gradle/
