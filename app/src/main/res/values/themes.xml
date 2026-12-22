@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- App theme — ember dark palette on Material3 DayNight -->
     <style name="Theme.DevilAI" parent="Theme.Material3.DayNight">
         <item name="colorPrimary">@color/ember_red</item>
         <item name="colorOnPrimary">@color/ember_dark</item>
         <item name="colorSecondary">@color/accent_amber</item>
         <item name="colorSurface">@color/ember_surface</item>
-        <item name="colorOnSurface">@color/ember_text</item>
         <item name="android:statusBarColor">@color/ember_dark</item>
         <item name="android:navigationBarColor">@color/ember_dark</item>
         <item name="android:windowLightStatusBar">false</item>
