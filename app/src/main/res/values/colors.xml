@@ -10,7 +10,6 @@
     <color name="accent_cyan">#FF48CAE4</color>
     <color name="success_green">#FF2A9D8F</color>
     <color name="danger_red">#FFE63946</color>
-    <color="?attr/colorPrimary">?attr/colorControlHighlight</color>
 
     <!-- Theme metadata -->
     <dimen name="design_default_fab_size" tools:skip="true">56dp</dimen>

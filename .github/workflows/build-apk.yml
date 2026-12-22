@@ -21,7 +21,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      # ubuntu-latest ships with Android SDK pre-installed at /usr/local/lib/android/sdk
+      # ubuntu-latest ships with Android SDK pre-installed
       - name: Set ANDROID_HOME
         run: echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
 
@@ -29,7 +29,7 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tail -50
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK artifact
         if: success()
