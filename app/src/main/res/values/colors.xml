@@ -11,12 +11,8 @@
     <color name="success_green">#FF2A9D8F</color>
     <color name="danger_red">#FFE63946</color>
 
-    <!-- Theme metadata -->
-    <dimen name="design_default_fab_size" tools:skip="true">56dp</dimen>
-
     <!-- App theme default (light/dark handled by DevilTheme.kt) -->
     <style name="Theme.DevilAI" parent="Theme.Material3.DayNight">
-        <!-- Ember overrides -->
         <item name="colorPrimary">@color/ember_red</item>
         <item name="colorOnPrimary">@color/ember_dark</item>
         <item name="colorSurface">@color/ember_surface</item>
