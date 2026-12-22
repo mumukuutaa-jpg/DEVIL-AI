@@ -2,8 +2,8 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.serialization")
-    id("com.google.devtools.ksp")
     id("com.google.dagger.hilt.android")
+    id("org.jetbrains.kotlin.kapt")
 }
 
 android {
@@ -22,9 +22,8 @@ android {
             useSupportLibrary = true
         }
 
-        // Read secrets from gradle properties or local.properties only; NEVER hardcode.
-        // At runtime, values are loaded from Android Keystore / local config (see GuardianModule).
-        buildConfigField("String", "DEFAULT_CONFIG_ENCRYPTION_KEY", "\"sensende-256\"")
+        // Secrets (API keys, tokens) read from Android Keystore / GitHub Secrets at runtime only.
+        // Nothing secret is committed here.
     }
 
     buildTypes {
@@ -69,7 +68,7 @@ android {
         }
     }
 
-    // Keep the APK lean for the Redmi 13C 4G (4GB RAM variant).
+    // arm64-v8a only for the Redmi 13C 4G target. Adjust if universal needed.
     splits {
         abi {
             isEnable = true
@@ -78,6 +77,12 @@ android {
             isUniversalApk = false
         }
     }
+}
+
+// kapt config: allow generated types for Hilt/Room annotation processors
+kapt {
+    correctErrorTypes = true
+    useBuildCache = true
 }
 
 dependencies {
@@ -94,24 +99,25 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.7.7")
     implementation("androidx.hilt:hilt-navigation-compose:1.1.0")
     implementation("com.google.dagger:hilt-android:2.50")
-    ksp("com.google.dagger:hilt-compiler:2.50")
+    kapt("com.google.dagger:hilt-compiler:2.50")
+
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.2")
     implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.1")
 
-    // Networking / providers
+    // Networking
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-kotlinx-serialization:2.11.0")
 
-    // Local persistence
+    // Local persistence (pre-verified on Maven Central + Google Maven)
     implementation("androidx.datastore:datastore-preferences:1.0.0")
     implementation("androidx.room:room-runtime:2.6.1")
     implementation("androidx.room:room-ktx:2.6.1")
-    ksp("androidx.room:room-compiler:2.6.1")
+    kapt("androidx.room:room-compiler:2.6.1")
 
-    // WorkManager for overnight/background bounded work
+    // WorkManager
     implementation("androidx.work:work-runtime-ktx:2.9.0")
 
     testImplementation("junit:junit:4.13.2")
