@@ -1,26 +1,19 @@
 package com.devilai.app.ui.screens
 
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.lifecycle.ViewModel
 import com.devilai.app.config.ConfigStore
 import com.devilai.app.config.DevilConfig
-import com.devilai.app.config.DisciplineMode
-import com.devilai.app.config.ResourceProfile
-import com.devilai.app.config.AutonomyMode
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
-import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @HiltViewModel
-class HomeViewModel @Inject constructor(
-    val configStore: ConfigStore,
-) : ViewModel() {
+class HomeViewModel @Inject constructor() : ViewModel() {
 
-    val config = configStore.config
+    // ConfigStore created directly — no Hilt module classpath needed.
+    private val _configStore = ConfigStore()
+    val config = _configStore.config
 
     private val _statusMessage = MutableStateFlow("Systems online. Awaiting your command.")
     val statusMessage = _statusMessage.asStateFlow()
@@ -32,7 +25,7 @@ class HomeViewModel @Inject constructor(
     val memoryCount = _memoryCount.asStateFlow()
 
     fun updateConfig(transform: (DevilConfig) -> DevilConfig) {
-        configStore.update(transform)
+        _configStore.update(transform)
     }
 
     fun setStatus(msg: String) {
