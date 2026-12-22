@@ -5,7 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.Modifier
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -20,7 +19,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Guardian module prevents any unauthorized background work at this point.
         setContent {
             DevilApp(homeViewModel)
         }
@@ -31,7 +29,7 @@ class MainActivity : ComponentActivity() {
 fun DevilApp(homeViewModel: HomeViewModel) {
     DevilTheme {
         Surface(
-            modifier = androidx.compose.foundation.layout.Modifier.fillMaxSize(),
+            modifier = androidx.compose.foundation.layout.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
             AppNavigation(viewModel = homeViewModel)

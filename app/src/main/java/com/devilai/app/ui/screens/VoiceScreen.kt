@@ -27,13 +27,13 @@ fun VoiceScreen(onBack: () -> Unit) {
         )
         Column(Modifier.padding(16.dp)) {
             Text(
-                "Native realtime voice session is the preferred path.",
-                MaterialTheme.typography.bodyLarge,
+                text = "Native realtime voice session is the preferred path.",
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.primary
             )
             Text(
-                "Local Android speech remains the offline fallback. Microphone permission gates all audio capture.",
-                MaterialTheme.typography.bodySmall,
+                text = "Local Android speech remains the offline fallback. Microphone permission gates all audio capture.",
+                style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp)
             )

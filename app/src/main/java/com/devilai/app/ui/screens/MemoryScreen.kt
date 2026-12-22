@@ -28,13 +28,13 @@ fun MemoryScreen(onBack: () -> Unit) {
         )
         Column(Modifier.padding(16.dp)) {
             Text(
-                "Memory store is empty. Start a conversation to build context.",
-                MaterialTheme.typography.bodyLarge,
+                text = "Memory store is empty. Start a conversation to build context.",
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                "Projects, commitments, people, files and decisions will appear here as they're established.",
-                MaterialTheme.typography.bodySmall,
+                text = "Projects, commitments, people, files and decisions will appear here as they're established.",
+                style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp)
             )
