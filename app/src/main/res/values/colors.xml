@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <!-- Ember theme palette -->
     <color name="ember_red">#FFE63946</color>
     <color name="ember_dark">#FF131418</color>
@@ -10,12 +10,4 @@
     <color name="accent_cyan">#FF48CAE4</color>
     <color name="success_green">#FF2A9D8F</color>
     <color name="danger_red">#FFE63946</color>
-
-    <!-- App theme default (light/dark handled by DevilTheme.kt) -->
-    <style name="Theme.DevilAI" parent="Theme.Material3.DayNight">
-        <item name="colorPrimary">@color/ember_red</item>
-        <item name="colorOnPrimary">@color/ember_dark</item>
-        <item name="colorSurface">@color/ember_surface</item>
-        <item name="colorOnSurface">@color/ember_text</item>
-    </style>
 </resources>
